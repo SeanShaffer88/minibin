@@ -5,7 +5,7 @@ Unicode true
 !include "FileFunc.nsh"
 !include "Sections.nsh"
 !define APPNAME "MiniBin WinRust"
-!define VERSION "0.1.0-dev"
+!define VERSION "0.1.0-beta.1"
 !define APPKEY "Software\Microsoft\Windows\CurrentVersion\Uninstall\MiniBin.WinRust.4AA269C5"
 !define RUNKEY "Software\Microsoft\Windows\CurrentVersion\Run"
 !define RUNVALUE "MiniBin.WinRust.4AA269C5"
@@ -23,10 +23,10 @@ RequestExecutionLevel user
 SetCompressor /SOLID lzma
 ShowInstDetails show
 ShowUninstDetails show
-VIProductVersion "0.1.0.0"
+VIProductVersion "0.1.0.1"
 VIAddVersionKey "ProductName" "MiniBin WinRust"
 VIAddVersionKey "FileDescription" "MiniBin WinRust per-user setup"
-VIAddVersionKey "FileVersion" "0.1.0-dev"
+VIAddVersionKey "FileVersion" "0.1.0-beta.1"
 VIAddVersionKey "LegalCopyright" "MiniBin contributors"
 
 Var RunState
@@ -78,6 +78,8 @@ Section "MiniBin (required)" SEC_MAIN
   File /oname=MiniBin.exe "${BUILD_EXE}"
   File /oname=LICENSE.txt "..\LICENSE"
   File /oname=ATTRIBUTION.txt "..\ATTRIBUTION.md"
+  File /oname=GO-LICENSE.txt "..\third-party\GO-LICENSE.txt"
+  File /oname=GO-PATENTS.txt "..\third-party\GO-PATENTS.txt"
   WriteUninstaller "$INSTDIR\Uninstall.exe"
   WriteRegStr HKCU "${APPKEY}" "DisplayName" "${APPNAME}"
   WriteRegStr HKCU "${APPKEY}" "DisplayVersion" "${VERSION}"
@@ -207,6 +209,8 @@ Section "Uninstall"
   Delete "$INSTDIR\MiniBin.exe"
   Delete "$INSTDIR\LICENSE.txt"
   Delete "$INSTDIR\ATTRIBUTION.txt"
+  Delete "$INSTDIR\GO-LICENSE.txt"
+  Delete "$INSTDIR\GO-PATENTS.txt"
   Delete "$INSTDIR\Uninstall.exe"
   DeleteRegKey HKCU "${APPKEY}"
   RMDir "$INSTDIR"

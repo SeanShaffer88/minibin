@@ -6,7 +6,7 @@ import (
 )
 
 const appName = "MiniBin"
-const version = "0.1.0-dev"
+const version = "0.1.0-beta.1"
 
 type binStatus struct {
 	count int64
